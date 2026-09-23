@@ -26,6 +26,7 @@
     <title>DOUBLE D | Journal</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <script src="https://unpkg.com/@rive-app/webgl2"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap"
@@ -492,6 +493,30 @@
                 </div>
             </article>
 
+            <!-- Column 7 (VF3 HMI) -->
+            <article class="group flex flex-col h-full justify-between">
+                <div>
+                    <div class="w-full h-px bg-white/10 mb-6 group-hover:bg-[#f7941d] transition-all duration-500">
+                    </div>
+                    <span
+                        class="text-[10px] font-mono uppercase tracking-widest text-[#f7941d] mb-3 block">Automotive
+                        HMI</span>
+                    <h3 class="text-2xl font-semibold text-white tracking-tight mb-4 group-hover:underline decoration-1 underline-offset-4 decoration-[#f7941d] cursor-pointer"
+                        onclick="window.location.href='VF3 HMI blog.html'" role="button">
+                        VF3 HMI — Một chiếc xe, năm cá tính khác nhau
+                    </h3>
+                    <p class="text-neutral-400 font-light text-sm leading-relaxed mb-8">
+                        Bản demo dựng bằng Rive mô phỏng cụm màn hình lái VF3 với 5 theme màu sắc đổi tức thời qua
+                        Data Binding.
+                    </p>
+                </div>
+                <!-- Live Rive Canvas at Bottom -->
+                <div class="relative w-full aspect-video rounded-lg overflow-hidden border border-white/10 cursor-pointer bg-[#0f0f0f] group-hover:border-[#f7941d]/50 transition-colors"
+                    onclick="window.location.href='VF3 HMI blog.html'" role="button">
+                    <canvas id="rive-vf3-card-thumb" class="w-full h-full object-cover"></canvas>
+                </div>
+            </article>
+
         </div>
 
     </main>
@@ -550,6 +575,31 @@
 
         if (mobileBtn) mobileBtn.addEventListener('click', toggleMenu);
         if (closeBtn) closeBtn.addEventListener('click', toggleMenu);
+
+        // VF3 HMI card thumbnail — live Rive preview (pink theme)
+        const vf3CardCanvas = document.getElementById('rive-vf3-card-thumb');
+        if (vf3CardCanvas) {
+            const vf3CardRive = new rive.Rive({
+                src: 'Rive file/vf3_hmi2.riv',
+                canvas: vf3CardCanvas,
+                artboard: 'VF3HMI',
+                stateMachines: 'State Machine 1',
+                autoplay: true,
+                autoBind: false,
+                layout: new rive.Layout({ fit: rive.Fit.Cover, alignment: rive.Alignment.Center }),
+                onLoad: () => {
+                    vf3CardRive.resizeDrawingSurfaceToCanvas();
+                    const vm = vf3CardRive.viewModelByName('ViewModel1');
+                    if (vm) {
+                        const vmi = vm.instanceByName('pink') || vm.defaultInstance();
+                        vf3CardRive.bindViewModelInstance(vmi);
+                        const inOut = vmi.boolean('in_out');
+                        if (inOut) inOut.value = true;
+                    }
+                },
+            });
+            window.addEventListener('resize', () => vf3CardRive.resizeDrawingSurfaceToCanvas());
+        }
     </script>
     <script src="components.js"></script>
     <script src="lang.js"></script>

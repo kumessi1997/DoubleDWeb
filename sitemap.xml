@@ -202,6 +202,19 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://doubledmedia.vn/vf7-hmi-blog.html</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://doubledmedia.vn/vf7-hmi-blog-en.html</loc>
+    <lastmod>2026-11-02</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <!-- ======================================================== -->
   <!-- EXCLUDED (không có trong sitemap):                        -->
   <!--   /blog 1 copy.html     — file nháp                      -->

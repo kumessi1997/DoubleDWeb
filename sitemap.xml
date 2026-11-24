@@ -52,92 +52,85 @@
   <!-- ===================== -->
 
   <url>
-    <loc>https://doubledmedia.vn/interactive-documentary.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/blog/interactive-documentary.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/blog%201.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/blog/motion-ux-infrastructure.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/blog%201.1.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/blog/interactive-404-examples.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/blog%201.2.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/blog/motion-brand-identity.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/blog%201.3.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/case-studies/vert-zero-brochure.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/blog%202.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/case-studies/parrot-mascot.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/blog%20parrot%20mascot.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/case-studies/fpt-interface.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/article.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/case-studies/educampus.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/EduCampus%20blog.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/case-studies/kiotviet.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/KiotViet%20blog.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/case-studies/vndirect.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/VNDIRECT%20blog.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/case-studies/mbf.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/MBF%20show.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/Rive%20Coaching.html</loc>
-    <lastmod>2026-05-25</lastmod>
+    <loc>https://doubledmedia.vn/blog/rive-coaching.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -203,20 +196,20 @@
   </url>
 
   <url>
-    <loc>https://doubledmedia.vn/vf7-hmi-blog.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://doubledmedia.vn/blog/vf7-hmi.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://doubledmedia.vn/vf7-hmi-blog-en.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <loc>https://doubledmedia.vn/blog/vf7-hmi-en.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://doubledmedia.vn/crown-the-cub-blog.html</loc>
-    <lastmod>2026-11-23</lastmod>
+    <loc>https://doubledmedia.vn/blog/crown-the-cub.html</loc>
+    <lastmod>2026-11-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -228,5 +221,12 @@
   <!--   /article copy.html    — file nháp                      -->
   <!--   /coming-soon.html     — placeholder, chưa có nội dung  -->
   <!-- ======================================================== -->
+
+  <url>
+    <loc>https://doubledmedia.vn/blog/vf3-hmi.html</loc>
+    <lastmod>2026-11-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 
 </urlset>

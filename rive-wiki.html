@@ -10,7 +10,7 @@
     <meta property="og:title" content="Rive Wiki — Double D Media">
     <meta property="og:description" content="Tài liệu nội bộ về Rive — thiết kế, hoạt hình, và tích hợp runtime.">
     <meta property="og:site_name" content="Double D Media">
-    <link rel="icon" type="image/svg+xml" href="logo/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/brand/favicon.svg">
     <title>Rive Wiki — Double D Media</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
@@ -148,17 +148,17 @@
     <!-- Navigation -->
     <nav class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-black/80 border-b border-white/5">
         <div class="flex h-16 max-w-7xl mr-auto ml-auto pr-6 pl-6 items-center justify-between">
-            <a href="index.html" class="flex items-center gap-2 group">
-                <img src="logo/logo doubled.svg" alt="Double D Media" class="h-8 w-auto transition-opacity hover:opacity-80" />
+            <a href="/index.html" class="flex items-center gap-2 group">
+                <img src="/assets/img/brand/logo-doubled.svg" alt="Double D Media" class="h-8 w-auto transition-opacity hover:opacity-80" />
             </a>
             <div class="hidden md:flex items-center space-x-8 text-[11px] font-medium tracking-widest text-neutral-400 uppercase">
-                <a href="our-services.html" class="hover:text-white transition-colors">Our Services</a>
-                <a href="showcase.html" class="hover:text-white transition-colors">Showcase</a>
-                <a href="blog.html" class="hover:text-white transition-colors">Blog</a>
-                <a href="rive-wiki.html" class="text-[#f7941d]">Wiki</a>
+                <a href="/our-services.html" class="hover:text-white transition-colors">Our Services</a>
+                <a href="/showcase.html" class="hover:text-white transition-colors">Showcase</a>
+                <a href="/blog.html" class="hover:text-white transition-colors">Blog</a>
+                <a href="/rive-wiki.html" class="text-[#f7941d]">Wiki</a>
                 <a href="wiki-admin.html" data-admin-only style="display:none" class="hover:text-white transition-colors opacity-60 hover:opacity-100 text-[#f7941d]" title="Wiki CMS Admin">CMS ✎</a>
             </div>
-            <a href="contact-us.html"
+            <a href="/contact-us.html"
                 class="hidden md:flex items-center gap-2 text-[11px] uppercase hover:bg-neutral-200 transition-colors font-bold text-black tracking-tight bg-white rounded-sm pt-1.5 pr-4 pb-1.5 pl-4">
                 <span>CONTACT US</span>
                 <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -1118,7 +1118,7 @@ Giải pháp Enum:     giá trị luôn hợp lệ và rõ nghĩa</code></pre>
     async function initWiki() {
         // Priority 1: wiki-data.json (written by CMS Save)
         try {
-            const resp = await fetch('wiki-data.json?t=' + Date.now());
+            const resp = await fetch('/assets/data/wiki-data.json?t=' + Date.now());
             if (resp.ok) {
                 const d = await resp.json();
                 if (d.sections && d.articles) {
@@ -1154,8 +1154,8 @@ Giải pháp Enum:     giá trị luôn hợp lệ và rõ nghĩa</code></pre>
     </script>
 
     <div id="footer-placeholder"></div>
-    <script src="components.js"></script>
-    <script src="lang.js"></script>
-    <script src="admin-auth.js"></script>
+    <script src="/assets/js/components.js"></script>
+    <script src="/assets/js/lang.js"></script>
+    <script src="/assets/js/admin-auth.js"></script>
 </body>
 </html>

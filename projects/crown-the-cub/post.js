@@ -5,8 +5,8 @@
 //  - the rig playground loads rig.riv (the game file plus the blog-only "Rig ..." artboards; it is
 //    kept separate because adding artboards shifts export indices and breaks the game's scripts).
 (function () {
-    const GAME_RIV = 'projects/crown-the-cub/myproject.riv?v=20261124';
-    const RIG_RIV = 'projects/crown-the-cub/rig.riv?v=20261124';
+    const GAME_RIV = '/projects/crown-the-cub/myproject.riv?v=20261124';
+    const RIG_RIV = '/projects/crown-the-cub/rig.riv?v=20261124';
     const RUNTIME = 'https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.47.1/rive.js';
     const CIRC = 2 * Math.PI * 52;
 

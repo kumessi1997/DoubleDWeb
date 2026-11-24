@@ -1,0 +1,209 @@
+{
+  "redirects": [
+    {
+      "source": "/VF3%20HMI%20blog.html",
+      "destination": "/blog/vf3-hmi.html",
+      "permanent": true
+    },
+    {
+      "source": "/VF3 HMI blog.html",
+      "destination": "/blog/vf3-hmi.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%201.html",
+      "destination": "/blog/motion-ux-infrastructure.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog 1.html",
+      "destination": "/blog/motion-ux-infrastructure.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%201.1.html",
+      "destination": "/blog/interactive-404-examples.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog 1.1.html",
+      "destination": "/blog/interactive-404-examples.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%201.2.html",
+      "destination": "/blog/motion-brand-identity.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog 1.2.html",
+      "destination": "/blog/motion-brand-identity.html",
+      "permanent": true
+    },
+    {
+      "source": "/interactive-documentary.html",
+      "destination": "/blog/interactive-documentary.html",
+      "permanent": true
+    },
+    {
+      "source": "/Rive%20Coaching.html",
+      "destination": "/blog/rive-coaching.html",
+      "permanent": true
+    },
+    {
+      "source": "/Rive Coaching.html",
+      "destination": "/blog/rive-coaching.html",
+      "permanent": true
+    },
+    {
+      "source": "/crown-the-cub-blog.html",
+      "destination": "/blog/crown-the-cub.html",
+      "permanent": true
+    },
+    {
+      "source": "/vf7-hmi-blog.html",
+      "destination": "/blog/vf7-hmi.html",
+      "permanent": true
+    },
+    {
+      "source": "/vf7-hmi-blog-en.html",
+      "destination": "/blog/vf7-hmi-en.html",
+      "permanent": true
+    },
+    {
+      "source": "/blogvf3.html",
+      "destination": "/projects/vf3-hmi/",
+      "permanent": true
+    },
+    {
+      "source": "/article.html",
+      "destination": "/case-studies/fpt-interface.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%201.3.html",
+      "destination": "/case-studies/vert-zero-brochure.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog 1.3.html",
+      "destination": "/case-studies/vert-zero-brochure.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%20parrot%20mascot.html",
+      "destination": "/case-studies/parrot-mascot.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog parrot mascot.html",
+      "destination": "/case-studies/parrot-mascot.html",
+      "permanent": true
+    },
+    {
+      "source": "/KiotViet%20blog.html",
+      "destination": "/case-studies/kiotviet.html",
+      "permanent": true
+    },
+    {
+      "source": "/KiotViet blog.html",
+      "destination": "/case-studies/kiotviet.html",
+      "permanent": true
+    },
+    {
+      "source": "/VNDIRECT%20blog.html",
+      "destination": "/case-studies/vndirect.html",
+      "permanent": true
+    },
+    {
+      "source": "/VNDIRECT blog.html",
+      "destination": "/case-studies/vndirect.html",
+      "permanent": true
+    },
+    {
+      "source": "/EduCampus%20blog.html",
+      "destination": "/case-studies/educampus.html",
+      "permanent": true
+    },
+    {
+      "source": "/EduCampus blog.html",
+      "destination": "/case-studies/educampus.html",
+      "permanent": true
+    },
+    {
+      "source": "/MBF%20show.html",
+      "destination": "/case-studies/mbf.html",
+      "permanent": true
+    },
+    {
+      "source": "/MBF show.html",
+      "destination": "/case-studies/mbf.html",
+      "permanent": true
+    },
+    {
+      "source": "/admin-login.html",
+      "destination": "/admin/login.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%202.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog 2.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%201%20copy.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog 1 copy.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog%201%20copy%202.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog 1 copy 2.html",
+      "destination": "/blog.html",
+      "permanent": true
+    },
+    {
+      "source": "/article%20copy.html",
+      "destination": "/case-studies/fpt-interface.html",
+      "permanent": true
+    },
+    {
+      "source": "/article copy.html",
+      "destination": "/case-studies/fpt-interface.html",
+      "permanent": true
+    },
+    {
+      "source": "/Rive%20file/:file",
+      "destination": "/assets/rive/:file",
+      "permanent": true
+    },
+    {
+      "source": "/Rive file/:file",
+      "destination": "/assets/rive/:file",
+      "permanent": true
+    },
+    {
+      "source": "/Logo%20Customer/:file",
+      "destination": "/assets/img/clients/:file",
+      "permanent": true
+    },
+    {
+      "source": "/Logo Customer/:file",
+      "destination": "/assets/img/clients/:file",
+      "permanent": true
+    }
+  ]
+}

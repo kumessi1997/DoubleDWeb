@@ -135,66 +135,6 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- ========================= -->
-  <!--   PROJECT SEO STUBS       -->
-  <!-- ========================= -->
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-1.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-2.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-3.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-4.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-5.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-6.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-7.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
-  <url>
-    <loc>https://doubledmedia.vn/project/card-8.html</loc>
-    <lastmod>2026-05-25</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.6</priority>
-  </url>
-
   <url>
     <loc>https://doubledmedia.vn/blog/vf7-hmi.html</loc>
     <lastmod>2026-11-24</lastmod>

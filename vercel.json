@@ -2,12 +2,12 @@
   "redirects": [
     {
       "source": "/VF3%20HMI%20blog.html",
-      "destination": "/blog/vf3-hmi.html",
+      "destination": "/blog/vf3-hmi-concept.html",
       "permanent": true
     },
     {
       "source": "/VF3 HMI blog.html",
-      "destination": "/blog/vf3-hmi.html",
+      "destination": "/blog/vf3-hmi-concept.html",
       "permanent": true
     },
     {
@@ -72,7 +72,7 @@
     },
     {
       "source": "/blogvf3.html",
-      "destination": "/projects/vf3-hmi/",
+      "destination": "/projects/vf3-hmi-concept/",
       "permanent": true
     },
     {
@@ -203,6 +203,21 @@
     {
       "source": "/Logo Customer/:file",
       "destination": "/assets/img/clients/:file",
+      "permanent": true
+    },
+    {
+      "source": "/blog/vf3-hmi.html",
+      "destination": "/blog/vf3-hmi-concept.html",
+      "permanent": true
+    },
+    {
+      "source": "/projects/vf3-hmi",
+      "destination": "/projects/vf3-hmi-concept/",
+      "permanent": true
+    },
+    {
+      "source": "/projects/vf3-hmi/:path*",
+      "destination": "/projects/vf3-hmi-concept/",
       "permanent": true
     }
   ]

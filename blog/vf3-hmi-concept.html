@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOUBLE D | VF3 HMI — Một màn hình, năm cá tính, một file Rive</title>
+    <meta name="description"
+        content="VF3 HMI Concept: màn hình giải trí cho VinFast VF3 với 5 theme, dựng hoàn toàn bằng Rive. State machine, view model và script Luau, bản đồ 3D bằng shader WGSL, tất cả trong một file .riv chạy trên web.">
+    <meta name="author" content="Double D Team">
+    <link rel="canonical" href="https://doubledmedia.vn/blog/vf3-hmi-concept.html">
+    <link rel="icon" type="image/svg+xml" href="/assets/img/brand/favicon.svg">
+
+    <!-- Social Sharing Meta Tags -->
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Double D Media">
+    <meta property="og:locale" content="vi_VN">
+    <meta property="og:title" content="VF3 HMI — Một màn hình, năm cá tính, một file Rive">
+    <meta property="og:description"
+        content="5 theme, một hệ thống. Lái xe, giải trí, lái đêm, điều hòa và sạc pin, tất cả chạy thật trong một file Rive. Có demo trực tiếp ngay trong bài.">
+    <meta property="og:url" content="https://doubledmedia.vn/blog/vf3-hmi-concept.html">
+    <meta property="og:image" content="https://doubledmedia.vn/assets/img/posts/vf3-hmi-concept/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Theme Spiderman của VF3 HMI Concept, xe đang chạy với bản đồ 3D">
+    <meta property="article:published_time" content="2026-12-24">
+    <meta property="article:author" content="Double D Team">
+    <meta property="article:section" content="Automotive HMI">
+    <meta property="article:tag" content="Rive">
+    <meta property="article:tag" content="Automotive HMI">
+    <meta property="article:tag" content="Data Binding">
+    <meta property="article:tag" content="Rive Scripting">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="VF3 HMI — Một màn hình, năm cá tính, một file Rive">
+    <meta name="twitter:description"
+        content="5 theme, một hệ thống. Lái xe, giải trí, lái đêm, điều hòa và sạc pin, tất cả chạy thật trong một file Rive.">
+    <meta name="twitter:image" content="https://doubledmedia.vn/assets/img/posts/vf3-hmi-concept/og-cover.jpg">
+    <meta name="twitter:image:alt" content="Theme Spiderman của VF3 HMI Concept, xe đang chạy với bản đồ 3D">
+
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BlogPosting",
+        "headline": "VF3 HMI — Một màn hình, năm cá tính, một file Rive",
+        "description": "Màn hình giải trí cho VinFast VF3 với 5 theme, dựng hoàn toàn bằng Rive: state machine, view model, script Luau và bản đồ 3D bằng shader WGSL trong một file .riv chạy trên web.",
+        "image": "https://doubledmedia.vn/assets/img/posts/vf3-hmi-concept/og-cover.jpg",
+        "datePublished": "2026-12-24",
+        "dateModified": "2026-12-24",
+        "inLanguage": "vi",
+        "author": { "@type": "Organization", "name": "Double D Team", "url": "https://doubledmedia.vn/" },
+        "publisher": { "@type": "Organization", "name": "Double D Media", "logo": { "@type": "ImageObject", "url": "https://doubledmedia.vn/assets/img/brand/favicon.svg" } },
+        "mainEntityOfPage": "https://doubledmedia.vn/blog/vf3-hmi-concept.html",
+        "keywords": "Rive, HMI, automotive UI, data binding, view model, Rive scripting, Luau, WGSL, VF3"
+    }
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://code.iconify.design/3/3.1.0/iconify.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Geist:wght@400;500;600;700&amp;family=Geist+Mono:wght@400;500;700&amp;display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="/projects/vf3-hmi-concept/post.css?v=20261224">
+</head>
+
+<body class="antialiased selection:bg-[#f7941d]/30 selection:text-white">
+
+    <!-- Navigation -->
+    <div id="nav-placeholder"></div>
+
+    <!-- ARTICLE HEADER -->
+    <header
+        class="pt-32 pb-12 px-6 border-b border-white/5 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-900/50 via-black to-black">
+        <div class="max-w-4xl mx-auto text-center md:text-left md:max-w-7xl">
+            <div class="flex items-center justify-center md:justify-start gap-2 text-[11px] uppercase tracking-widest text-[#f7941d] font-mono mb-6">
+                <a href="/index.html" class="hover:text-white transition-colors">Home</a>
+                <span class="text-neutral-600">/</span>
+                <a href="/blog.html" class="hover:text-white transition-colors">Blog</a>
+                <span class="text-neutral-600">/</span>
+                <span class="text-neutral-400">Automotive HMI</span>
+            </div>
+
+            <h1 class="text-4xl md:text-6xl font-bold tracking-tighter text-white mb-6 font-geist leading-[1.1]">
+                Một màn hình, năm cá tính,<br class="hidden md:block"> một file Rive
+            </h1>
+            <p class="text-neutral-400 text-lg md:text-xl font-light leading-relaxed max-w-3xl mb-8">
+                <span class="text-white font-medium">VF3 HMI Concept</span> là ý tưởng màn hình giải trí cho VinFast VF3
+                với 5 giao diện theo chủ đề. Hoạt ảnh, logic, bản đồ 3D, cài đặt và thông báo đều nằm trong
+                <span class="text-white font-medium">một file Rive</span>. Không cần app bên ngoài, mở được ngay trên
+                trình duyệt.
+            </p>
+
+            <div class="theme-strip max-w-md mb-8 mx-auto md:mx-0" aria-hidden="true">
+                <span style="background:var(--t-spiderman)"></span><span style="background:var(--t-minion)"></span><span style="background:var(--t-batman)"></span><span style="background:var(--t-kitty)"></span><span style="background:var(--t-vietnam)"></span>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-6 text-sm text-neutral-400 border-t border-white/10 pt-6">
+                <div class="flex items-center gap-3">
+                    <img src="/assets/img/team/dnt.jpeg" alt="Double D Team" class="w-8 h-8 rounded-full border border-white/10 object-cover">
+                    <span class="text-white font-medium">Double D Team</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="iconify" data-icon="lucide:calendar" width="14" height="14"></span>
+                    <time datetime="2026-12-24">24/12/2026</time>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="iconify" data-icon="lucide:clock" width="14" height="14"></span>
+                    <span>9 phút đọc</span>
+                </div>
+                <div class="flex items-center gap-2 md:ml-auto">
+                    <span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[10px] uppercase tracking-wide">Automotive HMI</span>
+                    <span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[10px] uppercase tracking-wide">Data Binding</span>
+                    <span class="px-2 py-1 rounded bg-white/5 border border-white/10 text-[10px] uppercase tracking-wide">Rive Scripting</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-6 py-12">
+
+        <!-- LIVE DEMO: the real .riv file, driven from the buttons below -->
+        <section id="demo" class="mb-16 scroll-mt-24" aria-label="Demo trực tiếp">
+            <div id="demo-frame" class="demo-frame" data-src="/projects/vf3-hmi-concept/index.html?embed=1" data-title="VF3 HMI Concept – demo trực tiếp">
+                <button id="demo-poster" class="demo-poster" type="button" aria-label="Chạy demo trực tiếp">
+                    <img src="/assets/img/posts/vf3-hmi-concept/spiderman-cabin.jpg" alt="Cabin VF3 với màn hình HMI theme Spiderman">
+                    <span class="play">
+                        <span class="play-btn">
+                            <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg>
+                        </span>
+                        <span class="play-label">Chạy file Rive trực tiếp</span>
+                        <span class="play-note">Khoảng 16 MB · nên xem trên máy tính · đây là file thật, không phải video</span>
+                    </span>
+                </button>
+            </div>
+
+            <div class="panel">
+                <div class="ctl-group">
+                    <span class="ctl-label">Theme</span>
+                    <button class="ctl" style="--c:var(--t-spiderman)" data-vf3='{"theme":"spiderman"}'><span class="dot"></span>Spiderman</button>
+                    <button class="ctl" style="--c:var(--t-minion)" data-vf3='{"theme":"yellow"}'><span class="dot"></span>Minion</button>
+                    <button class="ctl" style="--c:var(--t-batman)" data-vf3='{"theme":"black"}'><span class="dot"></span>Batman</button>
+                    <button class="ctl" style="--c:var(--t-kitty)" data-vf3='{"theme":"pink"}'><span class="dot"></span>Hello Kitty</button>
+                    <button class="ctl" style="--c:var(--t-vietnam)" data-vf3='{"theme":"vietnamflag"}'><span class="dot"></span>Việt Nam</button>
+                </div>
+                <div class="ctl-group">
+                    <span class="ctl-label">Góc nhìn</span>
+                    <button class="ctl" data-vf3='{"in_out":false}'>Cabin</button>
+                    <button class="ctl" data-vf3='{"in_out":true}'>Màn hình</button>
+                </div>
+                <div class="ctl-group">
+                    <span class="ctl-label">Số</span>
+                    <button class="ctl gear" data-vf3='{"prNd":0}'>P</button>
+                    <button class="ctl gear" data-vf3='{"prNd":2}'>R</button>
+                    <button class="ctl gear" data-vf3='{"prNd":1}'>N</button>
+                    <button class="ctl gear" data-vf3='{"prNd":3}'>D</button>
+                </div>
+                <div class="ctl-group">
+                    <span class="ctl-label">Tốc độ (ở số D)</span>
+                    <div class="speed">
+                        <input id="speed" type="range" min="0" max="90" step="5" value="0" disabled aria-label="Tốc độ">
+                        <output id="speed-out" for="speed">0 km/h</output>
+                    </div>
+                </div>
+                <div class="ctl-group">
+                    <span class="ctl-label">Đèn và xi nhan</span>
+                    <button class="ctl" data-vf3='{"toggle":"lighton"}'>Đèn xe</button>
+                    <button class="ctl" data-vf3='{"toggle":"isheadlight"}'>Đèn pha</button>
+                    <button class="ctl" data-vf3='{"toggle":"leftsign"}' aria-label="Xi nhan trái">← Xi nhan</button>
+                    <button class="ctl" data-vf3='{"toggle":"rightsign"}' aria-label="Xi nhan phải">Xi nhan →</button>
+                </div>
+                <div class="ctl-group">
+                    <span class="ctl-label">Chế độ lái và sạc</span>
+                    <button class="ctl" data-vf3='{"status":2}'>Normal</button>
+                    <button class="ctl" data-vf3='{"status":3}'>Eco</button>
+                    <button class="ctl" data-vf3='{"toggle":"ischarge"}'>Cắm sạc</button>
+                </div>
+                <p class="panel-note">
+                    Các nút trên nằm <em>ngoài</em> file Rive. Chúng ghi giá trị vào view model, giống hệt cách phần mềm
+                    trên xe gửi tốc độ, số và trạng thái đèn vào giao diện. Bấm thẳng vào màn hình để mở thẻ, kéo thông
+                    báo, chỉnh điều hòa. Bấm vào demo một lần rồi dùng bàn phím theo dải hướng dẫn trên và dưới khung
+                    (bấm chuột vào từng phím cũng được), <kbd>/</kbd> để ẩn hoặc hiện dải.
+                    <a href="/projects/vf3-hmi-concept/" target="_blank" rel="noopener">Mở toàn màn hình ↗</a>
+                </p>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 relative">
+
+            <article class="lg:col-span-8 article-content">
+
+                <h2 id="y-tuong" class="!mt-0">Một hệ thống, nhiều giao diện</h2>
+                <p>
+                    VF3 là chiếc xe đô thị nhỏ gọn, có rất nhiều màu sơn và được người dùng trẻ thích "độ" theo cá tính
+                    riêng. Nhưng màn hình bên trong thì chỉ có một gương mặt. Câu hỏi của dự án:
+                    <strong class="text-white">nếu ngoại thất đã nhiều màu như vậy, màn hình có thể đổi cá tính theo
+                    không, mà không phải làm lại từ đầu?</strong>
+                </p>
+                <p>
+                    Màn hình là một tablet 1194×834 đặt giữa táp-lô. Cùng một bố cục, cùng một logic, chỉ đổi
+                    <em>một</em> view model instance là cả giao diện chuyển sang theme khác: màu, mascot, icon và hiệu ứng.
+                </p>
+
+                <div class="goals">
+                    <div class="goal"><span class="iconify ic" data-icon="lucide:layers" width="20" height="20"></span><b>Một hệ thống, năm giao diện</b><span>Theme chỉ là dữ liệu. Thêm theme thứ sáu là thêm một instance, không đụng vào bố cục.</span></div>
+                    <div class="goal"><span class="iconify ic" data-icon="lucide:mouse-pointer-click" width="20" height="20"></span><b>Chạy thật, không dựng sẵn</b><span>Bấm thẻ, kéo slider, vuốt thông báo, vào số, bật đèn. Tất cả chạy trong runtime Rive.</span></div>
+                    <div class="goal"><span class="iconify ic" data-icon="lucide:map" width="20" height="20"></span><b>Bản đồ 3D trong cùng file</b><span>Đường, nhà, bầu trời và camera đuổi theo xe, vẽ bằng GPU qua shader WGSL.</span></div>
+                    <div class="goal"><span class="iconify ic" data-icon="lucide:plug-zap" width="20" height="20"></span><b>Sẵn sàng cho dev</b><span>Mọi trạng thái nằm trong view model. App thật chỉ cần đọc và ghi dữ liệu.</span></div>
+                </div>
+
+                <!-- ===================== 5 THEMES ===================== -->
+                <h2 id="5-theme">Năm theme, năm kịch bản</h2>
+                <p>
+                    Mỗi theme được quay một video demo 15–20 giây, mỗi video kể một kịch bản sử dụng khác nhau. Tất cả
+                    đều quay tự động từ chính file Rive ở trên, 4K 60 fps. Vòng tròn trong video là chỗ "ngón tay" chạm vào.
+                </p>
+                <nav class="themes-nav" aria-label="Các theme">
+                    <a href="#theme-spiderman" style="--c:var(--t-spiderman)"><i></i>Spiderman</a>
+                    <a href="#theme-minion" style="--c:var(--t-minion)"><i></i>Minion</a>
+                    <a href="#theme-batman" style="--c:var(--t-batman)"><i></i>Batman</a>
+                    <a href="#theme-hellokitty" style="--c:var(--t-kitty)"><i></i>Hello Kitty</a>
+                    <a href="#theme-vietnam" style="--c:var(--t-vietnam)"><i></i>Việt Nam</a>
+                </nav>
+
+                <!--
+                    VIDEO YOUTUBE: dán ID video (11 ký tự) hoặc cả link YouTube vào thuộc tính data-yt của từng theme.
+                    Ví dụ: data-yt="dQw4w9WgXcQ" hoặc data-yt="https://youtu.be/dQw4w9WgXcQ".
+                    Để trống thì khung hiện "Video sắp lên YouTube".
+                -->
+
+                <!-- 01 Spiderman -->
+                <section id="theme-spiderman" class="chapter" style="--c:var(--t-spiderman)">
+                    <div class="chapter-head">
+                        <span class="chapter-num">01 / 05</span>
+                        <h3>Spiderman</h3>
+                        <span class="scenario">Lên đường</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span><i class="sw"></i>#D91E2D</span><span>phím 1</span><span>instance: spiderman</span><span>viền sáng chạy</span>
+                    </div>
+                    <div class="yt" data-yt="" data-title="VF3 HMI – Spiderman: lên đường">
+                        <button class="yt-poster" type="button" aria-label="Phát video Spiderman">
+                            <img src="/assets/img/posts/vf3-hmi-concept/spiderman-driving.jpg" alt="Theme Spiderman, xe đang chạy 50 km/h với bản đồ 3D" loading="lazy">
+                            <span class="yt-badge">Video demo</span>
+                            <span class="play">
+                                <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+                                <span class="play-label">Xem video</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <ol class="beats">
+                                <li>Từ góc nhìn cabin, camera phóng vào màn hình.</li>
+                                <li>Lùi xe: vào số R, camera lùi hiện ra thay cho trang hiện tại.</li>
+                                <li>Vào số D, tốc độ tăng lên 50 km/h, xi nhan nhấp nháy.</li>
+                                <li>Bản đồ 3D chạy theo xe, con đường 3D lướt qua kính lái.</li>
+                            </ol>
+                            <p class="vo">"Vào số D, mọi thứ phản hồi theo thời gian thực: tốc độ, xi nhan, chỉ đường, cả con đường trên kính lái."</p>
+                        </div>
+                        <div class="grid gap-3">
+                            <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/spiderman-windscreen.jpg" data-alt="Con đường 3D qua kính lái, theme Spiderman">
+                                <img src="/assets/img/posts/vf3-hmi-concept/spiderman-windscreen.jpg" alt="Con đường 3D chạy sau kính lái" loading="lazy">
+                                <span class="cap"><b>Con đường qua kính lái</b></span>
+                            </button>
+                            <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/spiderman-cabin.jpg" data-alt="Cabin VF3 với màn hình theme Spiderman">
+                                <img src="/assets/img/posts/vf3-hmi-concept/spiderman-cabin.jpg" alt="Cabin VF3 nhìn từ ghế lái" loading="lazy">
+                                <span class="cap"><b>Góc nhìn cabin</b></span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 02 Minion -->
+                <section id="theme-minion" class="chapter" style="--c:var(--t-minion)">
+                    <div class="chapter-head">
+                        <span class="chapter-num">02 / 05</span>
+                        <h3>Minion</h3>
+                        <span class="scenario">Giải trí</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span><i class="sw"></i>#FFA51F</span><span>phím 2</span><span>instance: yellow</span>
+                    </div>
+                    <div class="yt" data-yt="" data-title="VF3 HMI – Minion: giải trí">
+                        <button class="yt-poster" type="button" aria-label="Phát video Minion">
+                            <img src="/assets/img/posts/vf3-hmi-concept/minion-music.jpg" alt="Theme Minion, trình phát nhạc mở rộng" loading="lazy">
+                            <span class="yt-badge">Video demo</span>
+                            <span class="play">
+                                <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+                                <span class="play-label">Xem video</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <ol class="beats">
+                                <li>Thẻ nhạc mở thành trang đầy đủ bằng một chuyển động.</li>
+                                <li>Chuyển bài: đĩa xoay, thanh tiến trình chạy theo bài hát.</li>
+                                <li>Mở menu ứng dụng, rồi vào cài đặt.</li>
+                                <li>Mascot Minion đi theo từng trang.</li>
+                            </ol>
+                            <p class="vo">"Mỗi thẻ mở ra thành một trang đầy đủ chỉ với một chuyển động mượt."</p>
+                        </div>
+                        <div class="grid gap-3 content-start">
+                            <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/minion-apps.jpg" data-alt="Menu ứng dụng, theme Minion">
+                                <img src="/assets/img/posts/vf3-hmi-concept/minion-apps.jpg" alt="Menu ứng dụng theme Minion" loading="lazy">
+                                <span class="cap"><b>Menu ứng dụng</b></span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 03 Batman -->
+                <section id="theme-batman" class="chapter" style="--c:var(--t-batman)">
+                    <div class="chapter-head">
+                        <span class="chapter-num">03 / 05</span>
+                        <h3>Batman</h3>
+                        <span class="scenario">Lái đêm</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span><i class="sw"></i>#0B74B2</span><span>phím 3</span><span>instance: black</span><span>viền sáng chạy</span>
+                    </div>
+                    <div class="yt" data-yt="" data-title="VF3 HMI – Batman: lái đêm">
+                        <button class="yt-poster" type="button" aria-label="Phát video Batman">
+                            <img src="/assets/img/posts/vf3-hmi-concept/batman-warning.jpg" alt="Theme Batman, cảnh báo áp suất lốp trượt vào" loading="lazy">
+                            <span class="yt-badge">Video demo</span>
+                            <span class="play">
+                                <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+                                <span class="play-label">Xem video</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <ol class="beats">
+                                <li>Bật đèn cốt rồi đèn pha. Cabin tối lại cùng chiếc xe.</li>
+                                <li>Mở trang Chế độ lái: áp suất 4 lốp, 8 đèn báo, Eco / Normal.</li>
+                                <li>Có cảnh báo áp suất lốp: banner trượt vào, không làm gián đoạn trang đang mở.</li>
+                            </ol>
+                            <p class="vo">"Khi có điều cần chú ý, cảnh báo trượt vào mà không làm gián đoạn trải nghiệm."</p>
+                        </div>
+                        <div class="grid gap-3">
+                            <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/batman-drive-page.jpg" data-alt="Trang Chế độ lái, theme Batman">
+                                <img src="/assets/img/posts/vf3-hmi-concept/batman-drive-page.jpg" alt="Trang Chế độ lái với áp suất lốp và đèn báo" loading="lazy">
+                                <span class="cap"><b>Trang Chế độ lái</b></span>
+                            </button>
+                            <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/batman-night.jpg" data-alt="Cabin ở chế độ ban đêm, theme Batman">
+                                <img src="/assets/img/posts/vf3-hmi-concept/batman-night.jpg" alt="Cabin tối khi bật đèn" loading="lazy">
+                                <span class="cap"><b>Cabin ban đêm</b></span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 04 Hello Kitty -->
+                <section id="theme-hellokitty" class="chapter" style="--c:var(--t-kitty)">
+                    <div class="chapter-head">
+                        <span class="chapter-num">04 / 05</span>
+                        <h3>Hello Kitty</h3>
+                        <span class="scenario">Tiện nghi</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span><i class="sw"></i>#FF7AB8</span><span>phím 4</span><span>instance: pink</span>
+                    </div>
+                    <div class="yt" data-yt="" data-title="VF3 HMI – Hello Kitty: tiện nghi">
+                        <button class="yt-poster" type="button" aria-label="Phát video Hello Kitty">
+                            <img src="/assets/img/posts/vf3-hmi-concept/hellokitty-climate.jpg" alt="Theme Hello Kitty, trang điều hòa" loading="lazy">
+                            <span class="yt-badge">Video demo</span>
+                            <span class="play">
+                                <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+                                <span class="play-label">Xem video</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <ol class="beats">
+                                <li>Trang điều hòa: tăng nhiệt độ, tăng quạt, tắt A/C.</li>
+                                <li>Giá trị đồng bộ cả trên màn hình lẫn núm vặn ở táp-lô.</li>
+                                <li>Kéo thông báo từ mép trên xuống, đóng một thông báo bằng một lần chạm.</li>
+                            </ol>
+                            <p class="vo">"Cài đặt và thông báo dùng chung một ngôn ngữ thiết kế, nên trang nào cũng quen thuộc."</p>
+                        </div>
+                        <div class="grid gap-3 content-start">
+                            <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/hellokitty-notifications.jpg" data-alt="Bảng thông báo, theme Hello Kitty">
+                                <img src="/assets/img/posts/vf3-hmi-concept/hellokitty-notifications.jpg" alt="Bảng thông báo kéo xuống" loading="lazy">
+                                <span class="cap"><b>Bảng thông báo</b></span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 05 Việt Nam -->
+                <section id="theme-vietnam" class="chapter" style="--c:var(--t-vietnam)">
+                    <div class="chapter-head">
+                        <span class="chapter-num">05 / 05</span>
+                        <h3>Việt Nam</h3>
+                        <span class="scenario">Sạc pin</span>
+                    </div>
+                    <div class="chapter-meta">
+                        <span><i class="sw"></i>#E0A83E</span><span>phím 5</span><span>instance: vietnamflag</span><span>viền sáng chạy</span>
+                    </div>
+                    <div class="yt" data-yt="" data-title="VF3 HMI – Việt Nam: sạc pin">
+                        <button class="yt-poster" type="button" aria-label="Phát video Việt Nam">
+                            <img src="/assets/img/posts/vf3-hmi-concept/vietnam-charging.jpg" alt="Theme Việt Nam, trang pin khi đang sạc" loading="lazy">
+                            <span class="yt-badge">Video demo</span>
+                            <span class="play">
+                                <span class="play-btn"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z" /></svg></span>
+                                <span class="play-label">Xem video</span>
+                            </span>
+                        </button>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <ol class="beats">
+                                <li>Cắm sạc: trang pin mở ra, mức pin tăng theo thời gian thực.</li>
+                                <li>Chuyển sang tab lốp: áp suất và nhiệt độ từng bánh.</li>
+                                <li>Camera lùi ra cabin, kết thúc vòng demo.</li>
+                            </ol>
+                            <p class="vo">"Năm theme, một hệ thống, sinh ra để hợp với một chiếc xe đô thị nhỏ gọn."</p>
+                        </div>
+                        <div class="grid gap-3 content-start">
+                            <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/vietnam-home.jpg" data-alt="Màn hình chính, theme Việt Nam">
+                                <img src="/assets/img/posts/vf3-hmi-concept/vietnam-home.jpg" alt="Màn hình chính theme Việt Nam" loading="lazy">
+                                <span class="cap"><b>Màn hình chính</b></span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="notice">
+                    <span class="iconify ic" data-icon="lucide:info" width="18" height="18"></span>
+                    <p>Spiderman, Batman, Minion và Hello Kitty là nhân vật thuộc chủ sở hữu tương ứng (Marvel/Sony, DC/Warner
+                        Bros., Illumination/Universal, Sanrio). Các theme này là <strong class="text-neutral-200">fan concept
+                        phi thương mại</strong>, làm để thử khả năng đổi theme của hệ thống.</p>
+                </div>
+
+                <!-- ===================== FEATURES ===================== -->
+                <h2 id="tinh-nang">Bên trong màn hình</h2>
+                <p>
+                    Bỏ qua lớp theme, đây là một HMI đầy đủ. Mọi trang mở ra cùng một nhịp: thẻ mở trong 0,34 giây, đóng
+                    trong 0,26 giây, ease-out quint. Thẻ bản đồ, thẻ nhạc, trang pin, điều hòa và chế độ lái đều dùng
+                    chung nhịp đó, nên cả giao diện có cảm giác liền một khối.
+                </p>
+                <div class="features">
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:layout-dashboard" width="18" height="18"></span><div><b>Màn hình chính</b><span>Xe và pin, tốc độ, P-N-R-D, chế độ lái với 8 đèn báo, bản đồ, nhạc, thời tiết, điều hòa.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:maximize-2" width="18" height="18"></span><div><b>Thẻ mở rộng</b><span>Mở 0,34 s, đóng 0,26 s, ease-out quint. Mọi trang cùng một nhịp.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:map" width="18" height="18"></span><div><b>Bản đồ 3D</b><span>Đường, nhà, bầu trời, camera đuổi theo xe. Shader WGSL, màu theo theme.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:car-front" width="18" height="18"></span><div><b>Cảnh qua kính lái</b><span>Con đường 3D chạy phía sau ảnh cabin khi xe di chuyển.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:lightbulb" width="18" height="18"></span><div><b>Đèn xe</b><span>Chạng vạng, đèn cốt, đèn pha. Đổi đồng bộ trên kính lái, cabin và thẻ bản đồ.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:fan" width="18" height="18"></span><div><b>Điều hòa</b><span>Sơ đồ luồng gió nhìn từ trên, nhiệt độ, quạt 4 mức, hướng gió, A/C.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:gauge" width="18" height="18"></span><div><b>Chế độ lái</b><span>Eco / Normal, áp suất 4 lốp, đèn báo kèm cảnh báo khẩn nhất ghi bằng chữ.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:disc-3" width="18" height="18"></span><div><b>Trình phát nhạc</b><span>Đĩa xoay, thanh tiến trình, shuffle, loop, danh sách bài.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:bell" width="18" height="18"></span><div><b>Thông báo</b><span>Kéo từ mép trên, ô cài đặt nhanh, đóng từng thông báo, nhóm "Xe" và "Điện thoại".</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:settings-2" width="18" height="18"></span><div><b>Cài đặt</b><span>Toggle, slider, chip, stepper, ô nhập, eSIM, cập nhật phần mềm. Mọi giá trị nằm trong view model.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:battery-charging" width="18" height="18"></span><div><b>Pin và lốp</b><span>Trang sạc, tab áp suất và nhiệt độ lốp.</span></div></div>
+                    <div class="feature"><span class="iconify ic" data-icon="lucide:sparkles" width="18" height="18"></span><div><b>Viền sáng chạy</b><span>Spiderman, Batman và Việt Nam có viền sáng chạy quanh thẻ mỗi khi có gì thay đổi.</span></div></div>
+                </div>
+
+                <!-- ===================== ARCHITECTURE ===================== -->
+                <h2 id="kien-truc">Kiến trúc trong Rive</h2>
+                <p>
+                    Trong file có 74 artboard, xếp thành từng hàng theo vai trò. Màn hình chính ghép từ các thành phần
+                    nhỏ, mỗi thành phần là một artboard riêng, nên sửa một chỗ thì mọi nơi dùng nó đổi theo.
+                </p>
+                <dl class="rows">
+                    <div><dt>Artboard chính</dt><dd><code>Main</code> (màn hình 1194×834) và <code>VF3HMI</code> (cabin + màn hình, phóng to bằng <code>in_out</code>)</dd></div>
+                    <div><dt>Thành phần</dt><dd>Car info, Speed, Status, PRND, Map, Weather, Head, Nav, Rear View…</dd></div>
+                    <div><dt>Trang</dt><dd>Charge, Menu App, Setting Screen, Music Player, Climate page, Drive page</dd></div>
+                    <div><dt>Thông báo và cài đặt</dt><dd>Notification sheet, Noti row, Quick tile, Setting option, toggle, slider…</dd></div>
+                    <div><dt>Icon ứng dụng</dt><dd>Calendar, Music, Phone, Spotify, YouTube, game, setting</dd></div>
+                    <div><dt>Mascot</dt><dd>Mỗi theme một hàng mascot cho từng trạng thái: lái xe, chỉ đường, ngồi điều hòa, tốc độ</dd></div>
+                </dl>
+
+                <h3>Một state machine chọn trang</h3>
+                <p>
+                    Trang nào đang hiện được quyết định bởi đúng một số: <code>screen</code>. State machine của
+                    <code>Main</code> đọc số đó và chuyển sang state tương ứng. Riêng số R luôn thắng: vào số lùi là camera
+                    lùi hiện ra, bất kể đang ở trang nào.
+                </p>
+                <div class="sm-map">
+                    <div class="title">Main · State Machine 1 · Layer 3</div>
+                    <div class="sm-grid">
+                        <div class="sm-state"><b>0</b><span>def</span></div>
+                        <div class="sm-state"><b>1</b><span>map</span></div>
+                        <div class="sm-state"><b>2</b><span>setting</span></div>
+                        <div class="sm-state"><b>3</b><span>menu app</span></div>
+                        <div class="sm-state"><b>4</b><span>charge</span></div>
+                        <div class="sm-state"><b>5</b><span>music box expand</span></div>
+                        <div class="sm-state"><b>6</b><span>battery moving</span></div>
+                        <div class="sm-state"><b>7</b><span>climate</span></div>
+                        <div class="sm-state"><b>8</b><span>drive</span></div>
+                        <div class="sm-state alt"><b>prNd = 2</b><span>R · camera lùi</span></div>
+                    </div>
+                    <p class="note">Mọi state (trừ music box expand) chỉ vào khi số khác R. Số trên mỗi ô là giá trị của <code>screen</code>.</p>
+                </div>
+
+                <figure>
+                    <button class="shot" data-full="/assets/img/posts/vf3-hmi-concept/statemachine-panel.jpg" data-alt="Video state machine và view model theo từng khung hình">
+                        <img src="/assets/img/posts/vf3-hmi-concept/statemachine-panel.jpg" alt="Bảng state machine và giá trị view model trong lúc chạy" loading="lazy">
+                    </button>
+                    <figcaption>Video "state machine": dữ liệu view model được ghi lại ở từng khung hình của lần quay, rồi dựng lại thành một artboard Rive để thấy state nào đang chạy.</figcaption>
+                </figure>
+
+                <h3>View model là hợp đồng dữ liệu</h3>
+                <p>
+                    <code>ViewModel1</code> giữ dữ liệu xe và theme. Năm theme là năm instance của nó:
+                    <code>spiderman</code>, <code>yellow</code>, <code>black</code>, <code>pink</code>,
+                    <code>vietnamflag</code>. Các view model con lo phần riêng: <code>Cabin</code> (điều hòa, quạt, đèn báo),
+                    <code>Notifications</code>, <code>Settings</code>, <code>Tires</code>, <code>Musicplay</code>,
+                    <code>App</code>. Tổng cộng 28 view model.
+                </p>
+                <p>Các nút của demo ở đầu bài làm đúng việc mà một app trên xe sẽ làm:</p>
+<pre class="code"><span class="c">// đổi theme = gắn một instance khác</span>
+<span class="k">const</span> vm = rive.viewModelByName(<span class="s">'ViewModel1'</span>);
+<span class="k">const</span> car = vm.instanceByName(<span class="s">'black'</span>);   <span class="c">// Batman</span>
+rive.bindViewModelInstance(car);
+
+<span class="c">// dữ liệu xe</span>
+car.number(<span class="s">'prNd'</span>).value = <span class="k">3</span>;        <span class="c">// P 0 · N 1 · R 2 · D 3</span>
+car.number(<span class="s">'speed'</span>).value = <span class="k">50</span>;
+car.number(<span class="s">'status'</span>).value = <span class="k">3</span>;      <span class="c">// 2 Normal · 3 Eco</span>
+car.boolean(<span class="s">'lighton'</span>).value = <span class="k">true</span>;
+car.boolean(<span class="s">'ischarge'</span>).value = <span class="k">true</span>;</pre>
+                <p>
+                    Designer đổi giao diện thoải mái, miễn giữ đúng tên property. Kỹ sư không phải dựng lại UI bằng code,
+                    chỉ cần đọc và ghi dữ liệu.
+                </p>
+
+                <h3>18 script Luau, mỗi script một việc</h3>
+                <dl class="rows">
+                    <div><dt>cards.luau</dt><dd>Mở và đóng thẻ bản đồ, thẻ nhạc, các trang pin, điều hòa, chế độ lái</dd></div>
+                    <div><dt>climate · drive · ui</dt><dd>Trang điều hòa và chế độ lái, cùng bộ hàm vẽ dùng chung</dd></div>
+                    <div><dt>lampicons · statuslamps</dt><dd>Đèn báo dùng chung cho trang lái và thẻ NORMAL / ECO</dd></div>
+                    <div><dt>notifications.luau</dt><dd>Cử chỉ kéo thông báo và logic các nút</dd></div>
+                    <div><dt>settings · setting_slider</dt><dd>Nội dung các trang cài đặt, logic điều khiển, kéo slider</dd></div>
+                    <div><dt>lights · cabin_lights · photo_lights</dt><dd>Đèn xe trên kính lái, trong cabin và trên ảnh xe</dd></div>
+                    <div><dt>runlight.luau</dt><dd>Viền sáng chạy quanh thẻ</dd></div>
+                    <div><dt>map3d/*</dt><dd>Bản đồ 3D, cảnh đường qua kính lái, đọc mô hình xe <code>.glb</code>, shader <code>map_shader.wgsl</code></dd></div>
+                    <div><dt>tires.luau</dt><dd>Tab áp suất lốp</dd></div>
+                </dl>
+
+                <!-- ===================== PROCESS ===================== -->
+                <h2 id="quy-trinh">Quy trình làm</h2>
+                <div class="pipe">
+                    <div class="pipe-step"><span class="n">01 · RIVE EDITOR</span><b>Thiết kế</b><span>Bố cục, thành phần, mascot và hoạt ảnh của từng theme.</span></div>
+                    <div class="pipe-step"><span class="n">02 · BẢN NHÁP</span><b>Làm trên bản sao</b><span>Mỗi tính năng làm trên một bản sao, duyệt xong mới đưa vào file chính.</span></div>
+                    <div class="pipe-step hl"><span class="n">03 · RIVE CLI</span><b>RML và kiểm tra</b><span>Viết file dạng text (RML), chạy <code>--verify</code>, chụp màn hình tự động.</span></div>
+                    <div class="pipe-step hl"><span class="n">04 · QUAY TỰ ĐỘNG</span><b>Video 4K 60 fps</b><span>Kịch bản bấm và phím theo từng khung hình, chạy không cửa sổ. Vòng tròn chạm vẽ thêm sau.</span></div>
+                    <div class="pipe-step"><span class="n">05 · DỮ LIỆU</span><b>Video state machine</b><span>Ghi view model ở mỗi khung hình, suy ra state đang chạy, dựng thành artboard riêng.</span></div>
+                    <div class="pipe-step"><span class="n">06 · XUẤT FILE</span><b>.riv đã ký</b><span>File có script phải được ký thì web runtime mới chạy. 16,3 MB.</span></div>
+                </div>
+                <p>
+                    Quay bằng script thay vì quay màn hình tay có một cái lợi lớn: video luôn khớp với file. Sửa một chi
+                    tiết, chạy lại kịch bản, có ngay 5 video mới với cùng nhịp bấm.
+                </p>
+
+                <h2 id="con-so">Vài con số</h2>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 my-6">
+                    <div class="stat"><b>5</b><span>theme, cùng một bố cục và một bộ logic</span></div>
+                    <div class="stat"><b>74</b><span>artboard trong file .riv</span></div>
+                    <div class="stat"><b>28</b><span>view model, 5 instance theme</span></div>
+                    <div class="stat"><b>18 + 1</b><span>script Luau và một shader WGSL</span></div>
+                    <div class="stat"><b>~6.200</b><span>dòng Luau</span></div>
+                    <div class="stat"><b>16,3 MB</b><span>file .riv, phần lớn là ảnh cabin và mô hình 3D</span></div>
+                </div>
+
+                <div class="notice">
+                    <span class="iconify ic" data-icon="lucide:flask-conical" width="18" height="18"></span>
+                    <p>Thông báo, bài hát, thời tiết, quãng đường, áp suất lốp, đèn báo và các mục cài đặt đều là
+                        <strong class="text-neutral-200">dữ liệu mẫu</strong> để trình diễn, không lấy từ xe thật.</p>
+                </div>
+
+                <h2 id="ket">Kết</h2>
+                <p>
+                    VF3 HMI Concept trả lời câu hỏi ban đầu: có, một màn hình hoàn toàn có thể đổi cá tính mà không phải
+                    làm lại. Theme chỉ là dữ liệu, giao diện chỉ là cách hiển thị dữ liệu đó, và cả hai nằm gọn trong một
+                    file Rive chạy được trên web, trên app và trên phần cứng.
+                </p>
+                <blockquote>"Đằng sau mọi theme là cùng một state machine và cùng một bộ dữ liệu."</blockquote>
+                <p>
+                    Nếu bạn đang làm giao diện cho ô tô, thiết bị thông minh hay một màn hình phần cứng cần nhiều phiên
+                    bản thương hiệu, chúng tôi rất muốn được trò chuyện.
+                </p>
+
+                <div class="mt-8 mb-12">
+                    <a href="/contact-us.html"
+                        class="inline-flex w-full md:w-auto justify-center items-center gap-2 bg-[#f7941d] text-black px-8 py-4 rounded-sm text-sm font-bold uppercase tracking-widest hover:bg-[#d67b0e] transition-colors shadow-lg shadow-orange-500/20">
+                        Thảo luận về dự án của bạn
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-7-7 7 7-7 7" /></svg>
+                    </a>
+                </div>
+
+                <!-- Credits -->
+                <div class="text-xs text-neutral-500 leading-relaxed border-t border-white/10 pt-6 space-y-2">
+                    <p class="!text-xs !text-neutral-500 !mb-2"><strong class="text-neutral-300">Lưu ý:</strong> Dự án concept cá nhân, phi thương mại. Không liên kết với VinFast, cũng không được VinFast chứng thực. Tên và logo VinFast, VF3 thuộc VinFast.</p>
+                    <p class="!text-xs !text-neutral-500 !mb-0">
+                        Spiderman (Marvel/Sony), Batman (DC/Warner Bros.), Minion (Illumination/Universal), Hello Kitty (Sanrio) thuộc chủ sở hữu tương ứng, chỉ dùng cho fan concept phi thương mại ·
+                        Rive web runtime (MIT) · Font Inter, Rasmus Andersson (SIL OFL).
+                    </p>
+                </div>
+
+                <div class="mt-12 pt-8 border-t border-white/10">
+                    <div class="flex items-start gap-4">
+                        <img src="/assets/img/team/dnt.jpeg" alt="Double D Team" class="w-12 h-12 rounded-full border border-white/10 object-cover">
+                        <div>
+                            <h4 class="text-white font-bold text-sm uppercase tracking-wide">Double D Team</h4>
+                            <p class="!text-neutral-500 !text-xs uppercase tracking-widest !mb-2">Rive Interaction Design</p>
+                            <p class="!text-neutral-400 !text-sm max-w-md !leading-relaxed !mb-0">
+                                Chuyên thiết kế và lập trình các trải nghiệm tương tác thời gian thực với Rive, từ
+                                mascot, brochure đến giao diện phần cứng như HMI ô tô.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- SIDEBAR -->
+            <aside class="hidden lg:block lg:col-span-4 relative">
+                <div class="sticky top-24 space-y-8">
+                    <div class="p-6 rounded-lg border border-white/5 bg-white/5 backdrop-blur-sm">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-[#f7941d] mb-4 block">Trong bài này</span>
+                        <nav class="flex flex-col space-y-3">
+                            <a href="#demo" class="text-sm text-neutral-300 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"><span class="w-1 h-1 bg-neutral-600 rounded-full"></span> Demo trực tiếp</a>
+                            <a href="#y-tuong" class="text-sm text-neutral-300 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"><span class="w-1 h-1 bg-neutral-600 rounded-full"></span> Ý tưởng</a>
+                            <a href="#5-theme" class="text-sm text-neutral-300 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"><span class="w-1 h-1 bg-neutral-600 rounded-full"></span> Năm theme</a>
+                            <div class="flex flex-col space-y-2 pl-3 border-l border-white/10">
+                                <a href="#theme-spiderman" class="text-xs text-neutral-400 hover:text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:var(--t-spiderman)"></span>Spiderman · lên đường</a>
+                                <a href="#theme-minion" class="text-xs text-neutral-400 hover:text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:var(--t-minion)"></span>Minion · giải trí</a>
+                                <a href="#theme-batman" class="text-xs text-neutral-400 hover:text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:var(--t-batman)"></span>Batman · lái đêm</a>
+                                <a href="#theme-hellokitty" class="text-xs text-neutral-400 hover:text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:var(--t-kitty)"></span>Hello Kitty · tiện nghi</a>
+                                <a href="#theme-vietnam" class="text-xs text-neutral-400 hover:text-white flex items-center gap-2"><span class="w-2 h-2 rounded-full" style="background:var(--t-vietnam)"></span>Việt Nam · sạc pin</a>
+                            </div>
+                            <a href="#tinh-nang" class="text-sm text-neutral-300 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"><span class="w-1 h-1 bg-neutral-600 rounded-full"></span> Bên trong màn hình</a>
+                            <a href="#kien-truc" class="text-sm text-neutral-300 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"><span class="w-1 h-1 bg-neutral-600 rounded-full"></span> Kiến trúc trong Rive</a>
+                            <a href="#quy-trinh" class="text-sm text-neutral-300 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"><span class="w-1 h-1 bg-neutral-600 rounded-full"></span> Quy trình</a>
+                            <a href="#con-so" class="text-sm text-neutral-300 hover:text-white hover:translate-x-1 transition-all duration-200 flex items-center gap-2"><span class="w-1 h-1 bg-neutral-600 rounded-full"></span> Vài con số</a>
+                        </nav>
+                    </div>
+
+                    <div class="p-6 rounded-lg border border-white/10 bg-neutral-900/50">
+                        <span class="text-[10px] font-mono uppercase tracking-widest text-neutral-500 mb-4 block">Thông tin dự án</span>
+                        <div class="space-y-4 mb-6">
+                            <div><span class="text-xs text-neutral-500 block">Dự án</span><span class="text-sm text-white font-medium">VF3 HMI Concept</span></div>
+                            <div><span class="text-xs text-neutral-500 block">Loại</span><span class="text-sm text-white font-medium">Concept cá nhân, phi thương mại</span></div>
+                            <div><span class="text-xs text-neutral-500 block">Màn hình</span><span class="text-sm text-white font-medium">Tablet 1194×834, giữa táp-lô</span></div>
+                            <div><span class="text-xs text-neutral-500 block">Công cụ</span><span class="text-sm text-white font-medium">Rive Editor, Rive CLI, RML, Luau, WGSL</span></div>
+                            <div><span class="text-xs text-neutral-500 block">Năm</span><span class="text-sm text-white font-medium">2026</span></div>
+                        </div>
+                        <a href="/projects/vf3-hmi-concept/" target="_blank" rel="noopener"
+                            class="flex w-full items-center justify-center gap-2 text-[11px] uppercase hover:bg-[#502500] transition-colors font-bold text-white tracking-widest bg-[#3a1d00] border border-[#f7941d]/30 rounded-sm py-3">
+                            Mở demo toàn màn hình
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- CTA -->
+    <section class="border-y border-white/5 bg-neutral-900/30 py-16">
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="text-3xl font-bold text-white tracking-tight mb-4 font-geist">Cần một giao diện nhiều phiên bản?</h2>
+            <p class="text-neutral-400 mb-8 max-w-xl mx-auto">Chúng tôi thiết kế và dựng giao diện tương tác bằng Rive cho ô tô, thiết bị và sản phẩm số, từ ý tưởng đến file chạy được, đổi theme chỉ bằng dữ liệu.</p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <a href="/contact-us.html" class="inline-flex items-center gap-2 bg-white text-black px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-widest hover:bg-neutral-200 transition-colors">Liên hệ</a>
+                <a href="/showcase.html" class="inline-flex items-center gap-2 border border-white/20 text-white px-6 py-3 rounded-sm text-xs font-bold uppercase tracking-widest hover:border-white transition-colors">Xem thêm dự án</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- RELATED -->
+    <section class="max-w-7xl mx-auto px-6 py-24">
+        <div class="flex justify-between items-end mb-12">
+            <h2 class="text-2xl font-bold text-white uppercase tracking-tight font-geist">Đọc tiếp</h2>
+            <a href="/blog.html" class="text-xs text-[#f7941d] uppercase tracking-widest hover:text-white transition-colors">Xem tất cả</a>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <a class="group" href="/blog/vf7-hmi.html">
+                <div class="relative w-full aspect-video rounded overflow-hidden border border-white/10 mb-4">
+                    <img src="/assets/img/posts/vf7-hmi/0_trang_chu.jpg" alt="VF7 HMI Concept" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#f7941d] mb-2 block">Automotive HMI</span>
+                <h3 class="text-lg font-semibold text-white tracking-tight group-hover:underline decoration-1 underline-offset-4 decoration-[#f7941d]">VF7 HMI — Một chiếc xe 3D sống trong một file Rive</h3>
+            </a>
+            <a class="group" href="/blog/crown-the-cub.html">
+                <div class="relative w-full aspect-video rounded overflow-hidden border border-white/10 mb-4">
+                    <img src="/assets/img/posts/crown-the-cub/cover/cover_1200x675.jpg" alt="Crown the Cub" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#f7941d] mb-2 block">Game</span>
+                <h3 class="text-lg font-semibold text-white tracking-tight group-hover:underline decoration-1 underline-offset-4 decoration-[#f7941d]">Crown the Cub — Làm một minigame cờ thú bằng Rive</h3>
+            </a>
+            <a class="group" href="/blog/rive-coaching.html">
+                <div class="relative w-full aspect-video rounded overflow-hidden border border-white/10 mb-4">
+                    <img src="/assets/img/common/rive-thumb.jpeg" alt="Rive Coaching" loading="lazy" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 opacity-80 group-hover:opacity-100">
+                </div>
+                <span class="text-[10px] font-mono uppercase tracking-widest text-[#f7941d] mb-2 block">Showcase</span>
+                <h3 class="text-lg font-semibold text-white tracking-tight group-hover:underline decoration-1 underline-offset-4 decoration-[#f7941d]">Rive Coaching 1-1</h3>
+            </a>
+        </div>
+    </section>
+
+    <div id="lightbox" role="dialog" aria-label="Xem ảnh lớn"><img src="" alt=""></div>
+
+    <div id="footer-placeholder"></div>
+    <script src="/projects/vf3-hmi-concept/post.js?v=20261224"></script>
+    <script src="/assets/js/components.js"></script>
+    <script src="/assets/js/lang.js"></script>
+</body>
+
+</html>

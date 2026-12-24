@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VF3 HMI Concept – Rive demo | Double D</title>
+<meta name="description" content="Demo trực tiếp VF3 HMI Concept: 5 theme, một file Rive. Đổi theme bằng phím 1–5, vào số P N R D, giữ ↑ để tăng tốc.">
+<meta property="og:image" content="https://doubledmedia.vn/assets/img/posts/vf3-hmi-concept/og-cover.jpg">
+<link rel="icon" type="image/svg+xml" href="/assets/img/brand/favicon.svg">
+<style>
+  :root { --accent: #D91E2D; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #0b0c10; color: #e5e5e5; font: 13px/1.45 Inter, system-ui, -apple-system, sans-serif; overflow: hidden; }
+  #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; outline: none; }
+  #loader { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #0b0c10; transition: opacity .4s; z-index: 5; }
+  #loader.done { opacity: 0; pointer-events: none; }
+  .bar { width: min(280px, 70vw); height: 3px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .2s, background .3s; }
+  #loader small { color: #8a8a8a; letter-spacing: .04em; }
+  #loader.error small { color: #fca5a5; }
+
+  /* Key guide bars (toggled with /; compact inside the blog embed, hidden there on small screens) */
+  body.hints #stage { top: var(--top-h, 52px); bottom: var(--bot-h, 52px); }
+  .guide { position: fixed; left: 0; right: 0; z-index: 4; min-height: 52px; background: #15161a;
+    display: none; align-items: center; padding: 8px 18px; font-size: 15px; color: #e5e5e5; }
+  body.hints .guide { display: flex; }
+  #guide-top { top: 0; border-bottom: 1px solid rgba(255,255,255,.06); }
+  #guide-bottom { bottom: 0; border-top: 1px solid rgba(255,255,255,.06); }
+  .guide .inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 22px; margin: 0 auto; }
+  .k { white-space: nowrap; }
+  .guide .label { color: #d4d4d4; }
+  .guide .back { color: #a3a3a3; text-decoration: none; font-size: 13px; padding-right: 18px; border-right: 1px solid rgba(255,255,255,.12); }
+  .guide .back:hover { color: #fff; }
+  .k { display: inline-flex; align-items: center; gap: 8px; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; user-select: none; -webkit-user-select: none; touch-action: none; }
+  .k small { color: #8a8a8a; font-size: 14px; }
+  .k:hover kbd { border-color: rgba(255,255,255,.5); }
+  .k:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  .keys { display: inline-flex; gap: 4px; }
+  kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 6px;
+    font: 500 14px/1 Inter, system-ui, sans-serif; color: #e5e5e5; background: #2b2c31; border: 1px solid rgba(255,255,255,.08); transition: background .15s, color .15s; }
+  kbd.on { background: #fff; color: #111; border-color: #fff; }
+  #hint-show { position: fixed; z-index: 4; right: 14px; bottom: 14px; display: none; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 10px;
+    background: rgba(21,22,26,.85); border: 1px solid rgba(255,255,255,.1); color: #d4d4d4; font: inherit; cursor: pointer; backdrop-filter: blur(8px); }
+  body:not(.hints) #hint-show { display: inline-flex; }
+  .embed .guide .back { display: none; }
+  .embed .guide { min-height: 40px; padding: 6px 12px; font-size: 13px; }
+  .embed .guide .inner { gap: 6px 14px; }
+  .embed .k small { display: none; }
+  .embed kbd { height: 22px; min-width: 22px; padding: 0 6px; font-size: 12px; border-radius: 5px; }
+  .embed #hint-show { right: 10px; bottom: 10px; font-size: 12px; }
+  @media (max-width: 700px), (hover: none) {
+    .embed .guide, .embed #hint-show { display: none !important; }
+    html.embed #stage { top: 0 !important; bottom: 0 !important; }
+  }
+  @media (max-width: 1500px) { .guide { font-size: 14px; } .guide .inner { column-gap: 16px; } .k small { display: none; } kbd { height: 24px; min-width: 24px; font-size: 13px; } }
+  @media (max-width: 700px) { .guide { font-size: 12px; padding: 6px 10px; min-height: 0; } .guide .inner { gap: 6px 12px; } kbd { height: 22px; min-width: 22px; padding: 0 5px; font-size: 12px; } .guide .label { display: none; } }
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="hmi" tabindex="0" aria-label="VF3 HMI Concept, giao diện tương tác"></canvas></div>
+
+<div id="loader">
+  <div class="bar"><i id="progress"></i></div>
+  <small id="loader-text">Đang tải file Rive…</small>
+</div>
+
+<nav class="guide" id="guide-top" aria-label="Đổi giao diện">
+  <div class="inner">
+    <a class="back" href="/blog/vf3-hmi-concept.html">← Về bài viết</a>
+    <span class="label">Đổi giao diện</span>
+    <button class="k" type="button" data-key="1"><kbd data-on="theme:spiderman">1</kbd>Spiderman <small>spiderman</small></button>
+    <button class="k" type="button" data-key="2"><kbd data-on="theme:yellow">2</kbd>Minion <small>yellow</small></button>
+    <button class="k" type="button" data-key="3"><kbd data-on="theme:black">3</kbd>Batman <small>black</small></button>
+    <button class="k" type="button" data-key="4"><kbd data-on="theme:pink">4</kbd>Hello Kitty <small>pink</small></button>
+    <button class="k" type="button" data-key="5"><kbd data-on="theme:vietnamflag">5</kbd>Việt Nam <small>vietnamflag</small></button>
+  </div>
+</nav>
+<nav class="guide" id="guide-bottom" aria-label="Phím tắt">
+  <div class="inner">
+    <span class="k"><span class="keys">
+      <button class="k" type="button" data-key="P" aria-label="Số P"><kbd data-on="prNd:0">P</kbd></button>
+      <button class="k" type="button" data-key="N" aria-label="Số N"><kbd data-on="prNd:1">N</kbd></button>
+      <button class="k" type="button" data-key="R" aria-label="Số R"><kbd data-on="prNd:2">R</kbd></button>
+      <button class="k" type="button" data-key="D" aria-label="Số D"><kbd data-on="prNd:3">D</kbd></button>
+    </span>Số xe</span>
+    <button class="k" type="button" data-key="ArrowUp" data-hold><kbd data-on="throttle">↑</kbd>Giữ để tăng tốc</button>
+    <span class="k"><span class="keys">
+      <button class="k" type="button" data-key="ArrowLeft" aria-label="Xi nhan trái"><kbd data-on="leftsign">←</kbd></button>
+      <button class="k" type="button" data-key="ArrowRight" aria-label="Xi nhan phải"><kbd data-on="rightsign">→</kbd></button>
+    </span>Xi nhan</span>
+    <button class="k" type="button" data-key="I"><kbd data-on="in_out">I</kbd>Phóng to / thu nhỏ</button>
+    <button class="k" type="button" data-key="S"><kbd data-on="status:3">S</kbd>Chế độ lái</button>
+    <button class="k" type="button" data-key="L"><kbd data-on="lighton">L</kbd>Đèn xe</button>
+    <button class="k" type="button" data-key="B"><kbd data-on="isheadlight">B</kbd>Đèn pha</button>
+    <button class="k" type="button" data-key="C"><kbd data-on="ischarge">C</kbd>Sạc pin</button>
+    <button class="k" type="button" data-key="V"><kbd>V</kbd>Thông báo</button>
+    <button class="k" type="button" data-key="T"><kbd>T</kbd>Cảnh báo</button>
+    <button class="k" type="button" data-key="M"><kbd data-on="isimg">M</kbd>Mascot</button>
+    <button class="k" type="button" data-key="/"><kbd>/</kbd>Ẩn hướng dẫn</button>
+  </div>
+</nav>
+<button id="hint-show" type="button" data-key="/"><kbd>/</kbd>Hiện hướng dẫn</button>
+
+<!-- Rive web runtime, WebGL2 build (needed for the GPU-drawn 3D map). MIT licence. -->
+<script src="https://cdn.jsdelivr.net/npm/@rive-app/webgl2@2.59.0/rive.js"></script>
+<script>
+(function () {
+  const RIV = 'vf3-hmi.riv?v=20261224';
+  const ARTBOARD = 'VF3HMI';            // cabin + screen; in_out zooms into the screen
+  const STATE_MACHINE = 'State Machine 1';
+  const THEMES = {                       // ViewModel1 instance → accent colour
+    spiderman: '#D91E2D', yellow: '#FFA51F', black: '#0B74B2', pink: '#FF7AB8', vietnamflag: '#E0A83E'
+  };
+  const THEME_KEYS = ['spiderman', 'yellow', 'black', 'pink', 'vietnamflag'];
+  const GEARS = { P: 0, N: 1, R: 2, D: 3 };
+
+  const params = new URLSearchParams(location.search);
+  const embed = params.get('embed') === '1';
+  if (embed) document.documentElement.classList.add('embed');
+
+  // Everything the page can drive. Re-applied to the new instance whenever the theme changes.
+  const state = {
+    theme: THEMES[params.get('theme')] ? params.get('theme') : 'spiderman',
+    in_out: params.get('view') === 'screen',
+    prNd: 0, speed: 0, status: 2,
+    lighton: false, isheadlight: false, leftsign: false, rightsign: false, ischarge: false,
+    isimg: true                          // theme mascots on the cards (M)
+  };
+
+  let canvas = document.getElementById('hmi');
+  const loader = document.getElementById('loader');
+  const bar = document.getElementById('progress');
+  const loaderText = document.getElementById('loader-text');
+  let r = null, vm = null, inst = null, riv = null, building = 0;
+  let throttle = false, targetSpeed = null, lastT = 0;
+
+  function setAccent() {
+    document.documentElement.style.setProperty('--accent', THEMES[state.theme]);
+  }
+  setAccent();
+
+  function prop(name, kind) {
+    if (!inst) return null;
+    try { return inst[kind](name); } catch (e) { return null; }
+  }
+  function write(name) {
+    const v = state[name];
+    const p = typeof v === 'boolean' ? prop(name, 'boolean') : prop(name, 'number');
+    if (p) p.value = v;
+  }
+  function fire(name) { const t = prop(name, 'trigger'); if (t) t.trigger(); }
+  // Notifications view model: event 7 toggles the sheet, 8 shows a new vehicle alert banner
+  function notify(code) {
+    try { const n = inst && inst.viewModel('notifications'); if (n) n.number('event').value = code; } catch (e) {}
+  }
+  function applyAll() { Object.keys(state).forEach((k) => { if (k !== 'theme') write(k); }); }
+
+  // The file's scripts (notifications, settings, climate...) attach to the view model instance that is
+  // bound when the artboard starts, and stop responding if another instance is bound later. So a theme
+  // change builds a fresh Rive with the new theme bound from the start, on a canvas laid over the old
+  // one, and swaps them once it is ready. The file stays in memory, so this takes a moment, not a reload.
+  function bindTheme(name) {
+    if (!riv || !THEMES[name]) return;
+    state.theme = name;
+    setAccent();
+    build(name);
+  }
+
+  function build(name) {
+    const id = ++building;
+    const old = r, oldCanvas = canvas;
+    const c = document.createElement('canvas');
+    c.tabIndex = 0;
+    c.setAttribute('aria-label', 'VF3 HMI Concept, giao diện tương tác');
+    document.getElementById('stage').appendChild(c);
+    const next = new rive.Rive({
+      buffer: riv.slice(0), canvas: c, artboard: ARTBOARD, stateMachines: STATE_MACHINE,
+      autoplay: true, autoBind: false,
+      layout: new rive.Layout({ fit: rive.Fit.Contain, alignment: rive.Alignment.Center }),
+      onLoad: () => {
+        if (id !== building) { next.cleanup(); c.remove(); return; }   // a newer theme was picked meanwhile
+        next.resizeDrawingSurfaceToCanvas();
+        const model = next.viewModelByName('ViewModel1');
+        const nextInst = model && model.instanceByName(name);
+        if (nextInst) next.bindViewModelInstance(nextInst);
+        r = next; vm = model; inst = nextInst; canvas = c;
+        applyAll();
+        if (old) { old.cleanup(); oldCanvas.remove(); }
+        if (document.activeElement === oldCanvas || !embed) c.focus();
+        onReady();
+      },
+      onLoadError: () => { c.remove(); if (!old) fail('Không mở được file Rive.'); }
+    });
+    new ResizeObserver(() => { if (r === next) next.resizeDrawingSurfaceToCanvas(); }).observe(c);
+  }
+
+  function report() {
+    if (embed && parent !== window) parent.postMessage({ vf3State: Object.assign({}, state) }, location.origin);
+  }
+
+  // Commands: { theme:'black' } · { prNd:3 } · { speed:40 } · { lighton:true } · { toggle:'leftsign' } ...
+  function command(cmd) {
+    if (!cmd || typeof cmd !== 'object') return;
+    if (cmd.theme) bindTheme(cmd.theme);
+    if (cmd.toggle && typeof state[cmd.toggle] === 'boolean') { state[cmd.toggle] = !state[cmd.toggle]; exclusiveSigns(cmd.toggle); write(cmd.toggle); }
+    if ('prNd' in cmd) setGear(cmd.prNd);
+    if ('speed' in cmd) targetSpeed = state.prNd === 3 ? clamp(+cmd.speed, 0, 90) : 0;
+    ['in_out', 'lighton', 'isheadlight', 'leftsign', 'rightsign', 'ischarge'].forEach((k) => {
+      if (k in cmd) { state[k] = !!cmd[k]; exclusiveSigns(k); write(k); }
+    });
+    if (cmd.notify === 7 || cmd.notify === 8) notify(cmd.notify);
+    if ('isimg' in cmd) { state.isimg = !!cmd.isimg; write('isimg'); }
+    if ('status' in cmd) { state.status = cmd.status === 3 ? 3 : 2; write('status'); }
+    if (state.isheadlight && !state.lighton) { state.lighton = true; write('lighton'); }
+    if (state.ischarge && state.prNd !== 0) setGear(0);
+    report();
+    syncGuide();
+  }
+
+  function exclusiveSigns(k) {
+    if (k === 'leftsign' && state.leftsign) { state.rightsign = false; write('rightsign'); fire('retrai'); }
+    if (k === 'rightsign' && state.rightsign) { state.leftsign = false; write('leftsign'); fire('rephai'); }
+  }
+  function setGear(g) {
+    g = clamp(Math.round(+g), 0, 3);
+    state.prNd = g; write('prNd');
+    if (g !== 3) targetSpeed = 0;
+    if (g !== 0 && state.ischarge) { state.ischarge = false; write('ischarge'); }
+  }
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, isNaN(v) ? 0 : v));
+
+  // Simple speed model: hold ↑ (or send a target speed) to accelerate, otherwise coast down.
+  function tick(t) {
+    const dt = Math.min(0.1, (t - lastT) / 1000 || 0); lastT = t;
+    if (inst) {
+      let s = state.speed;
+      if (state.prNd !== 3) s = Math.max(0, s - 40 * dt);
+      else if (throttle) s = Math.min(90, s + 22 * dt);
+      else if (targetSpeed !== null) s = s < targetSpeed ? Math.min(targetSpeed, s + 22 * dt) : Math.max(targetSpeed, s - 30 * dt);
+      else s = Math.max(0, s - 6 * dt);
+      const rounded = Math.round(s * 10) / 10;
+      if (rounded !== state.speed) { state.speed = rounded; write('speed'); }
+    }
+    requestAnimationFrame(tick);
+  }
+
+  // Keyboard, same mapping as the recorded demo videos
+  function onKey(e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toUpperCase() : e.key;
+    if (k >= '1' && k <= '5') { command({ theme: THEME_KEYS[+k - 1] }); }
+    else if (k in GEARS) { command({ prNd: GEARS[k] }); }
+    else if (k === 'ArrowUp') { if (!throttle) { throttle = true; targetSpeed = null; syncGuide(); } }
+    else if (k === 'ArrowLeft') { command({ toggle: 'leftsign' }); }
+    else if (k === 'ArrowRight') { command({ toggle: 'rightsign' }); }
+    else if (k === 'I') { command({ toggle: 'in_out' }); }
+    else if (k === 'L') { command({ toggle: 'lighton' }); }
+    else if (k === 'B') { command({ toggle: 'isheadlight' }); }
+    else if (k === 'S') { command({ status: state.status === 2 ? 3 : 2 }); }
+    else if (k === 'C') { command({ toggle: 'ischarge' }); }
+    else if (k === 'V') { command({ notify: 7 }); }
+    else if (k === 'T') { command({ notify: 8 }); }
+    else if (k === 'M') { command({ toggle: 'isimg' }); }
+    else if (k === '/') { setHints(!document.body.classList.contains('hints')); }
+    else return;
+    e.preventDefault();
+  }
+  window.addEventListener('keydown', onKey);
+  const release = () => { if (throttle) { throttle = false; syncGuide(); } };
+  window.addEventListener('keyup', (e) => { if (e.key === 'ArrowUp') release(); });
+  window.addEventListener('blur', release);
+
+  window.addEventListener('message', (e) => {
+    if (e.origin !== location.origin || !e.data) return;
+    if (e.data.vf3) command(e.data.vf3);
+  });
+
+  // Key guide: lights up what is on, and every key can be clicked too
+  const marks = Array.from(document.querySelectorAll('[data-on]'));
+  function syncGuide() {
+    marks.forEach((el) => {
+      const [k, v] = el.dataset.on.split(':');
+      const cur = k === 'throttle' ? throttle : state[k];
+      el.classList.toggle('on', v === undefined ? !!cur : String(cur) === v);
+    });
+  }
+  function setHints(on) {
+    document.body.classList.toggle('hints', on);
+    try { localStorage.setItem('vf3-hints', on ? '1' : '0'); } catch (e) {}
+  }
+  function press(key) { onKey({ key, preventDefault() {} }); }
+  document.querySelectorAll('button[data-key]').forEach((b) => {
+    const key = b.dataset.key;
+    if ('hold' in b.dataset) {
+      b.addEventListener('pointerdown', (e) => { e.preventDefault(); b.setPointerCapture(e.pointerId); press(key); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((t) => b.addEventListener(t, release));
+    } else {
+      b.addEventListener('click', (e) => { e.stopPropagation(); press(key); canvas.focus(); });
+    }
+  });
+  {
+    let saved = null; try { saved = localStorage.getItem('vf3-hints'); } catch (e) {}
+    setHints(saved !== '0');
+  }
+  syncGuide();
+  // keep the canvas clear of the bars, whatever height they wrap to
+  const root = document.documentElement;
+  new ResizeObserver(() => {
+    root.style.setProperty('--top-h', document.getElementById('guide-top').offsetHeight + 'px');
+    root.style.setProperty('--bot-h', document.getElementById('guide-bottom').offsetHeight + 'px');
+  }).observe(document.getElementById('guide-bottom'));
+  new ResizeObserver(() => root.style.setProperty('--top-h', document.getElementById('guide-top').offsetHeight + 'px')).observe(document.getElementById('guide-top'));
+
+  // Load with progress, then hand the bytes to Rive
+  async function load() {
+    const res = await fetch(RIV);
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const total = +res.headers.get('content-length') || 16300000;
+    const reader = res.body.getReader();
+    const chunks = []; let got = 0;
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value); got += value.length;
+      bar.style.width = Math.min(100, got / total * 100) + '%';
+      loaderText.textContent = 'Đang tải ' + (got / 1048576).toFixed(1) + ' / ' + (total / 1048576).toFixed(1) + ' MB';
+    }
+    const buf = new Uint8Array(got); let o = 0;
+    chunks.forEach((c) => { buf.set(c, o); o += c.length; });
+    loaderText.textContent = 'Đang khởi động…';
+    return buf.buffer;
+  }
+
+  let started = false;
+  function onReady() {
+    report();
+    if (started) return;
+    started = true;
+    loader.classList.add('done');
+    requestAnimationFrame(tick);
+    if (embed && parent !== window) parent.postMessage({ vf3Ready: true }, location.origin);
+  }
+
+  load().then((buffer) => {
+    riv = buffer;
+    canvas.remove();                 // build() makes its own canvas
+    build(state.theme);
+  }).catch(() => fail('Không tải được file Rive. Thử tải lại trang.'));
+
+  function fail(msg) { loader.classList.add('error'); loaderText.textContent = msg; }
+})();
+</script>
+</body>
+</html>
